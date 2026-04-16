@@ -282,6 +282,22 @@ bool VescUart::getVescValues(uint8_t canId) {
 	}
 	return false;
 }
+
+bool VescUart::requestVescValues(void) {
+	uint8_t payload[] = { COMM_GET_VALUES };
+	packSendPayload(payload, sizeof(payload));
+	return true;
+}
+bool VescUart::readVescValues(void) {
+	uint8_t message[256];
+	int messageLength = receiveUartMessage(message);
+
+	if (messageLength > 55) {
+		return processReadPacket(message); 
+	}
+	return false;
+}
+
 void VescUart::setNunchuckValues() {
 	return setNunchuckValues(0);
 }

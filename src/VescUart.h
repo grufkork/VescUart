@@ -93,6 +93,9 @@ class VescUart
          * @return     True if successfull otherwise false
          */
         bool getVescValues(void);
+        
+        bool requestVescValues(void);
+        bool readVescValues(void);
 
         /**
          * @brief      Sends a command to VESC and stores the returned data
